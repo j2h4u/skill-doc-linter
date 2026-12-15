@@ -8,12 +8,6 @@ license: LICENSE.md
 
 Use this skill to keep AI-maintained documentation discoverable. The bundled script checks local Markdown links, Claude-style `@path` references, and selected skill frontmatter references, then reports only the disconnected problem graph.
 
-For substantial documentation restructuring, use the
-[independent workflow](references/independent-workflow.md) to assess the taxonomy
-and challenge proposed moves. Accept the result when intended entrypoints reach
-the relevant pages, local references resolve, and the hierarchy remains useful
-to readers. A single lint run, lookup, or small edit needs no team.
-
 ## Run
 
 From the repository or documentation root:
