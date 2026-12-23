@@ -77,10 +77,13 @@ def iter_link_targets(text: str) -> list[str]:
 
 
 def strip_markdown_code(text: str) -> str:
-    """Remove Markdown code blocks/spans before parsing Claude-style @ imports."""
+    """Remove Markdown code blocks/spans before parsing Claude-style @ imports.
 
-    without_fences = re.sub(r"(?ms)^ {0,3}(```|~~~).*?^ {0,3}\\1\\s*$", "", text)
-    return re.sub(r"`[^`\\n]*`", "", without_fences)
+    A fence ends on the closing line of its own mark; a span stays on one
+    line, so a lone backtick never hides the lines after it."""
+
+    without_fences = re.sub(r"(?ms)^ {0,3}(```|~~~).*?^ {0,3}\1\s*$", "", text)
+    return re.sub(r"`[^`\n]*`", "", without_fences)
 
 
 def iter_at_reference_targets(text: str) -> list[str]:

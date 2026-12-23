@@ -58,6 +58,14 @@ $doc-linter Check the documentation graph for this repository.
 For a direct check, use the script commands above from the checkout, adjusting
 the entrypoint and scan root to the documentation being examined.
 
+## Test
+
+The script has no dependencies; its tests need pytest alone:
+
+```sh
+python3 -m pytest tests
+```
+
 ## License
 
 [PolyForm Noncommercial 1.0.0](LICENSE.md) permits use under its stated terms.
